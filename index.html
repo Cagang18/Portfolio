@@ -23,17 +23,20 @@
   <div class="nav-inner">
     <div class="logo" id="logoMark">yed<span>.</span>cagang<span>()</span></div>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#thumbnail-design">thumbnail design</a>
-      <a href="#automation">automation</a>
-      <a href="#website-systems">website systems</a>
-      <a href="#skills">skills</a>
-      <a href="#experience">experience</a>
-      <a href="#certificates">certificates</a>
-      <a href="#contact">contact</a>
-    </div>
+    <details class="nav-links" id="navLinks">
+      <summary>navigate <span aria-hidden="true">⌄</span></summary>
+      <div class="nav-menu">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#thumbnail-design">thumbnail design</a>
+        <a href="#automation">automation</a>
+        <a href="#website-systems">website systems</a>
+        <a href="#skills">skills</a>
+        <a href="#experience">experience</a>
+        <a href="#certificates">certificates</a>
+        <a href="#contact">contact</a>
+      </div>
+    </details>
   </div>
 </nav>
 
@@ -733,8 +736,14 @@
   /* ---- mobile menu toggle ---- */
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    navLinks.open = !navLinks.open;
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navLinks.removeAttribute('open');
+  }));
 
   /* ---- logo click spin easter egg ---- */
   const logoMark = document.getElementById('logoMark');
