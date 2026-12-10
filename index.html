@@ -955,6 +955,17 @@
 
   // set overlay labels and demo affordance for system cards
   document.querySelectorAll('.system-card').forEach(card => {
+    const previewSrc = (card.dataset.images || '').split(',').map(s => s.trim()).filter(Boolean)[0];
+    const imageWrap = card.querySelector('.system-card-img-wrap');
+    if(previewSrc && imageWrap){
+      const preview = document.createElement('img');
+      preview.src = previewSrc;
+      preview.alt = `${card.dataset.title || 'System design'} preview`;
+      preview.loading = 'lazy';
+      preview.decoding = 'async';
+      imageWrap.prepend(preview);
+    }
+
     const overlaySpan = card.querySelector('.system-view-overlay span');
     if(overlaySpan){
       if(card.dataset.demoLink){
