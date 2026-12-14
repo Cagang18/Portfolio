@@ -645,6 +645,71 @@ nav.scrolled{
 }
 .repo-link:hover{ border-color: var(--mint); gap: 10px; }
 
+/* ---------- YOUTUBE THUMBNAILS ---------- */
+.thumbnail-gallery{
+  max-width: 760px;
+  margin: 0 auto;
+}
+.thumbnail-preview{
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.thumbnail-preview:hover{
+  border-color: var(--mint);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(110,231,183,0.08);
+}
+.thumbnail-preview img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.thumbnail-preview:hover img{ transform: scale(1.025); }
+.thumbnail-count,
+.thumbnail-hint{
+  position: absolute;
+  z-index: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: rgba(10,14,20,0.82);
+  backdrop-filter: blur(8px);
+}
+.thumbnail-count{
+  top: 16px;
+  right: 16px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 5px;
+}
+.thumbnail-hint{
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+}
+.thumbnail-hint span{
+  color: var(--mint);
+  font-size: 18px;
+  transition: transform .2s ease;
+}
+.thumbnail-preview:hover .thumbnail-hint span{ transform: translateX(4px); }
+
 /* ---------- SYSTEM DESIGNS ---------- */
 .systems-note{
   color: var(--muted);

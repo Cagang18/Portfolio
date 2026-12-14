@@ -28,6 +28,7 @@
       <div class="nav-menu">
         <a href="#about">about</a>
         <a href="#projects">projects</a>
+        <a href="#thumbnails">thumbnails</a>
         <a href="#automation">automation</a>
         <a href="#website-systems">website systems</a>
         <a href="#skills">skills</a>
@@ -206,6 +207,20 @@
         </div>
         <div class="project-arrow">→</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="thumbnails">
+  <div class="container">
+    <div class="section-label reveal"><span class="path">~/thumbnails</span></div>
+    <h2 class="reveal">YouTube thumbnails.</h2>
+    <div class="thumbnail-gallery reveal">
+      <button class="thumbnail-preview" id="thumbnailPreview" type="button" aria-label="Open YouTube thumbnail gallery, 13 samples" aria-haspopup="dialog">
+        <img src="MY%20THUMBNAILS/card-2.png" alt="Your lunch becomes flesh YouTube thumbnail sample" loading="lazy" decoding="async">
+        <span class="thumbnail-count">13 samples</span>
+        <span class="thumbnail-hint">Click to browse <span aria-hidden="true">→</span></span>
+      </button>
     </div>
   </div>
 </section>
@@ -416,7 +431,7 @@
 </section>
 
 <!-- lightbox carousel -->
-<div class="lightbox" id="lightbox">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
   <div class="lightbox-content">
     <div class="carousel">
@@ -911,17 +926,34 @@
   const carouselCounter = document.getElementById('carouselCounter');
   const carouselPrev = document.getElementById('carouselPrev');
   const carouselNext = document.getElementById('carouselNext');
+  const thumbnailPreview = document.getElementById('thumbnailPreview');
+  const thumbnailImages = [
+    'MY%20THUMBNAILS/card-2.png',
+    'MY%20THUMBNAILS/card-ccaba752-1.jpg',
+    'MY%20THUMBNAILS/card-14.png',
+    'MY%20THUMBNAILS/card-5.png',
+    'MY%20THUMBNAILS/card-1df33b62-1.jpg',
+    'MY%20THUMBNAILS/card-9.png',
+    'MY%20THUMBNAILS/card-7.png',
+    'MY%20THUMBNAILS/card-16.png',
+    'MY%20THUMBNAILS/card-6.png',
+    'MY%20THUMBNAILS/card-ab5c8333-3.jpg',
+    'MY%20THUMBNAILS/card-8.png',
+    'MY%20THUMBNAILS/card-12.png',
+    'MY%20THUMBNAILS/image-hd%20(11).jpg'
+  ];
   let currentIndex = 0;
   let images = [];
+  let thumbnailGalleryTrigger = null;
 
-  function buildCarousel(imgs){
+  function buildCarousel(imgs, altPrefix = 'Gallery image'){
     images = imgs;
     carouselTrack.innerHTML = '';
     carouselDots.innerHTML = '';
     imgs.forEach((src, i) => {
       const img = document.createElement('img');
       img.src = src.trim();
-      img.alt = 'System design image ' + (i + 1);
+      img.alt = altPrefix + ' ' + (i + 1);
       carouselTrack.appendChild(img);
       const dot = document.createElement('button');
       dot.className = 'carousel-dot';
@@ -951,6 +983,18 @@
   carouselTrack.addEventListener('touchend', e => {
     const diff = touchStartX - e.changedTouches[0].clientX;
     if(Math.abs(diff) > 40) goTo(diff > 0 ? (currentIndex + 1) % images.length : (currentIndex - 1 + images.length) % images.length);
+  });
+
+  thumbnailPreview.addEventListener('click', () => {
+    thumbnailGalleryTrigger = thumbnailPreview;
+    buildCarousel(thumbnailImages, 'YouTube thumbnail sample');
+    lightboxTitle.textContent = 'YouTube Thumbnail Samples';
+    lightboxCaption.textContent = '';
+    lightboxLinks.innerHTML = '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
   });
 
   // set overlay labels and demo affordance for system cards
@@ -983,7 +1027,7 @@
       const imgs = (card.dataset.images || '').split(',').map(s => s.trim()).filter(Boolean);
       const demoLink = card.dataset.demoLink || '';
       const demoPassword = card.dataset.demoPassword || '';
-      buildCarousel(imgs);
+      buildCarousel(imgs, 'System design image');
       lightboxTitle.textContent = card.dataset.title || '';
       lightboxCaption.textContent = card.dataset.caption || '';
       if(demoLink){
@@ -992,16 +1036,18 @@
         lightboxLinks.innerHTML = '';
       }
       lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     });
   });
 
   document.querySelectorAll('.cert-card').forEach(card => {
     card.addEventListener('click', () => {
-      buildCarousel([card.dataset.image]);
+      buildCarousel([card.dataset.image], 'Certificate image');
       lightboxTitle.textContent = card.dataset.title;
       lightboxCaption.textContent = `${card.dataset.issuer} · ${card.dataset.date}`;
       lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     });
   });
@@ -1015,7 +1061,12 @@
 
   function closeLightbox(){
     lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if(thumbnailGalleryTrigger){
+      thumbnailGalleryTrigger.focus();
+      thumbnailGalleryTrigger = null;
+    }
   }
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
